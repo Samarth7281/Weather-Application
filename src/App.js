@@ -1,24 +1,23 @@
-import logo from './logo.svg';
 import './App.css';
+import React, { useState } from 'react'
+import axios from 'axios';
+import { useEffect } from 'react';
+import WeatherState from './components/context/WeatherState';
+import WeatherSearch from './components/WeatherSearch';
+import Weather from './components/Weather';
+import backgroundImage from './bg.webp';
 
 function App() {
+
+  const [location,setLocation] = useState('');
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <WeatherState location={location}>
+      <div className="main-container" style={{backgroundImage: `url(${backgroundImage})`,backgroundSize: 'cover'}}>
+        <WeatherSearch onSearch={(location)=> setLocation(location)}/>
+        <Weather/>
+      </div>
+    </WeatherState>
   );
 }
 
